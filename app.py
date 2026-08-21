@@ -3,9 +3,14 @@ import pickle
 import pandas as pd
 import requests
 import time
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_KEY = os.getenv("TMDB_API_KEY")
 
 def fetch_poster(movie_id):
-    url = f'https://api.themoviedb.org/3/movie/{movie_id}?api_key=674d729ecf60446b62c203b2464dc774&language=en-US'
+    url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={API_KEY}&language=en-US"
     headers = {'User-Agent': 'Mozilla/5.0'}
     for attempt in range(3):
         try:
