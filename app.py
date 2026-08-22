@@ -12,20 +12,20 @@ API_KEY = os.getenv("TMDB_API_KEY")
 def fetch_poster(movie_id):
     url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={API_KEY}&language=en-US"
     headers = {'User-Agent': 'Mozilla/5.0'}
-    for attempt in range(3):
+    for attempt in range(5):
         try:
-            response = requests.get(url, timeout=10)
+            response = requests.get(url, headers=headers, timeout=15)
+            response.raise_for_status()
             data = response.json()
             poster_path = data.get('poster_path')
             if poster_path:
                 return "https://image.tmdb.org/t/p/w500/" + poster_path
             else:
-                return "https://via.placeholder.com/500x750?text=No+Image"
+                return "https://placehold.co/500x750?text=No+Image"
         except requests.exceptions.RequestException as e:
             print(f"Attempt {attempt+1} failed: {e}")
-            time.sleep(1)
-    return "https://via.placeholder.com/500x750?text=No+Image"
-
+            time.sleep(2)
+    return "https://placehold.co/500x750?text=No+Image"
 def recommend(movie):
     movie_index = movies[movies['title'] == movie].index[0]
     distances = similarity[movie_index]
